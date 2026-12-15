@@ -6,7 +6,7 @@ declare(strict_types=1);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Online Passport Application Registration Website — Educational Demonstration Portal">
+    <meta name="description" content="Online Passport Application Registration Website">
     <title>Online Passport Application Portal | Home</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
@@ -40,12 +40,10 @@ declare(strict_types=1);
         <section class="hero-section">
             <div class="container hero-grid">
                 <div class="hero-text">
-                    <span class="hero-tag">Assignment 2 • Web Technologies</span>
+                    
                     <h1>Online Passport Application Registration</h1>
                     <p class="lead">
-                        A clean, responsive demonstration portal for submitting passport application
-                        details online. Complete the registration form, validate your entries, and
-                        generate a formatted, print-ready application summary.
+
                     </p>
                     <div class="hero-actions">
                         <a href="application.php" class="btn btn-primary btn-lg">
@@ -84,11 +82,11 @@ declare(strict_types=1);
                     </article>
                     <article class="feature-card">
                         <h3>Client &amp; Server Validation</h3>
-                        <p>Validates required fields, email formatting, and mobile numbers in JavaScript and PHP.</p>
+                        <p>Validates required fields, email formatting, and mobile numbers.</p>
                     </article>
                     <article class="feature-card">
                         <h3>Printable Summary</h3>
-                        <p>Generates a structured navy-and-white confirmation page formatted cleanly for printing.</p>
+                        <p>Generates a structured confirmation page formatted cleanly for printing.</p>
                     </article>
                 </div>
             </div>
@@ -97,9 +95,8 @@ declare(strict_types=1);
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p><strong>Online Passport Application Registration</strong> — Educational Demonstration Project</p>
-            <p>&copy; <?= date('Y') ?> College Programming Assignment 2</p>
-        </div>
+            <p><strong>Online Passport Application Registration</strong></p>
+            
     </footer>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
