@@ -11,11 +11,7 @@ declare(strict_types=1);
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <div class="demo-banner">
-        <div class="container">
-            Educational Demonstration Only — This is a college web development project, not an official government portal.
-        </div>
-    </div>
+    
 
     <header class="site-header">
         <div class="container header-inner">
