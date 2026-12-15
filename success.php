@@ -443,7 +443,7 @@ if ($isPost) {
     <footer class="site-footer no-print">
         <div class="container footer-inner">
             <p><strong>Online Passport Application Registration</strong></p>
-            <p>&copy; <?= date('Y') ?> College Programming Assignment 2</p>
+            <p>&copy; <?= date('Y') ?> </p>
         </div>
     </footer>
 

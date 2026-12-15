@@ -12,9 +12,7 @@ declare(strict_types=1);
 </head>
 <body>
     <div class="demo-banner">
-        <div class="container">
-            Educational Demonstration Only — This is a college web development project, not an official government portal.
-        </div>
+        
     </div>
 
     <header class="site-header">
@@ -390,8 +388,8 @@ declare(strict_types=1);
 
     <footer class="site-footer">
         <div class="container footer-inner">
-            <p><strong>Online Passport Application Registration</strong> — Educational Demonstration Project</p>
-            <p>&copy; <?= date('Y') ?> College Programming Assignment 2</p>
+            <p><strong>Online Passport Application Registration</strong> </p>
+            <p>&copy; <?= date('Y') ?> </p>
         </div>
     </footer>
 
