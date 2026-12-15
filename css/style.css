@@ -489,7 +489,8 @@ a {
 .form-field input[type="email"],
 .form-field input[type="tel"],
 .form-field input[type="date"],
-.form-field textarea {
+.form-field textarea,
+.form-field select {
     width: 100%;
     padding: 10px 13px;
     font-family: inherit;
@@ -501,21 +502,29 @@ a {
     transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+.form-field select {
+    min-height: 43px;
+    cursor: pointer;
+}
+
 .form-field input:focus,
-.form-field textarea:focus {
+.form-field textarea:focus,
+.form-field select:focus {
     outline: none;
     border-color: var(--navy-primary);
     box-shadow: 0 0 0 3px rgba(18, 52, 98, 0.14);
 }
 
 .form-field.has-error input,
-.form-field.has-error textarea {
+.form-field.has-error textarea,
+.form-field.has-error select {
     border-color: var(--error);
     background-color: #fff9f9;
 }
 
 .form-field.is-valid input,
-.form-field.is-valid textarea {
+.form-field.is-valid textarea,
+.form-field.is-valid select {
     border-color: var(--success);
 }
 
@@ -579,6 +588,44 @@ a {
 
 .option-pill input:focus-visible + span {
     outline: 3px solid rgba(18, 52, 98, 0.3);
+}
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.check-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    cursor: pointer;
+    font-size: 0.92rem;
+    color: var(--text-main);
+}
+
+.check-option input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    margin: 3px 0 0;
+    accent-color: var(--navy-primary);
+    flex: 0 0 auto;
+}
+
+.check-option span {
+    line-height: 1.45;
+}
+
+.declaration-field {
+    background-color: var(--navy-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+}
+
+.declaration-option {
+    align-items: center;
 }
 
 .form-actions {
@@ -785,6 +832,10 @@ a {
     .form-grid {
         grid-template-columns: 1fr;
     }
+
+    .checkbox-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }
 
 @media (max-width: 680px) {
@@ -833,6 +884,10 @@ a {
 
     .right-actions {
         flex-direction: column;
+    }
+
+    .checkbox-group {
+        grid-template-columns: 1fr;
     }
 }
 

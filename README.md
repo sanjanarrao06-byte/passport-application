@@ -11,6 +11,7 @@ A simple, responsive **Online Passport Application Registration** web applicatio
 - **HTML5**: Semantic structure across `index.php`, `application.php`, and `success.php`.
 - **CSS3**: Navy blue and white theme with responsive Grid/Flexbox layouts and `@media print` rules for hard-copy printing.
 - **Vanilla JavaScript**: `PassportValidator` client-side validation for required fields, date of birth, email format, and 10–15 digit mobile numbers.
+- Expanded applicant form: parent names, marital status, location and education dropdowns, present and permanent addresses, PIN code, employment and passport service options, document selections, additional services, and a required declaration.
 - **jQuery**: Mobile navigation toggle, form completion progress bar, live age calculation, address character counter, contextual service notes, and form reset/print handlers.
 - **PHP 8.2**: Processes form submissions via `POST` in `success.php`, validates inputs server-side, generates a reference number (`PSP-YYYY-XXXXXX`), and escapes all output with `htmlspecialchars()` to prevent HTML injection.
 

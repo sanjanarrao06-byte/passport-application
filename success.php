@@ -31,21 +31,44 @@ $application = [];
 
 if ($isPost) {
     $fullName        = cleanInput($_POST['full_name'] ?? '');
+    $fatherName      = cleanInput($_POST['father_name'] ?? '');
+    $motherName      = cleanInput($_POST['mother_name'] ?? '');
     $dob             = trim((string) ($_POST['dob'] ?? ''));
     $gender          = trim((string) ($_POST['gender'] ?? ''));
+    $maritalStatus   = trim((string) ($_POST['marital_status'] ?? ''));
+    $placeOfBirth    = cleanInput($_POST['place_of_birth'] ?? '');
+    $country         = trim((string) ($_POST['country'] ?? ''));
+    $state           = trim((string) ($_POST['state'] ?? ''));
+    $district        = trim((string) ($_POST['district'] ?? ''));
+    $qualification   = trim((string) ($_POST['educational_qualification'] ?? ''));
+    $placeOfBirthRegion = trim((string) ($_POST['place_of_birth_region'] ?? ''));
     $email           = trim((string) ($_POST['email'] ?? ''));
     $mobile          = cleanInput($_POST['mobile'] ?? '');
     $address         = trim((string) ($_POST['address'] ?? ''));
+    $permanentAddress = trim((string) ($_POST['permanent_address'] ?? ''));
     $city            = cleanInput($_POST['city'] ?? '');
-    $state           = cleanInput($_POST['state'] ?? '');
+    $pinCode         = trim((string) ($_POST['pin_code'] ?? ''));
     $applicationType = trim((string) ($_POST['application_type'] ?? ''));
     $passportType    = trim((string) ($_POST['passport_type'] ?? ''));
+    $passportServiceType = trim((string) ($_POST['passport_service_type'] ?? ''));
+    $employmentType  = trim((string) ($_POST['employment_type'] ?? ''));
+    $reasonForApplying = cleanInput($_POST['reason_for_applying'] ?? '');
+    $documents       = is_array($_POST['documents'] ?? null) ? $_POST['documents'] : [];
+    $additionalServices = is_array($_POST['additional_services'] ?? null) ? $_POST['additional_services'] : [];
+    $declaration     = trim((string) ($_POST['declaration'] ?? ''));
 
     // 1. Full Name
     if ($fullName === '') {
         $errors[] = 'Full Name is required.';
     } elseif (textLength($fullName) < 2 || textLength($fullName) > 100 || !preg_match("/^[A-Za-z\s.'-]+$/", $fullName)) {
         $errors[] = 'Please enter a valid Full Name (letters, spaces, periods, hyphens, and apostrophes only).';
+    }
+
+    if ($fatherName === '' || textLength($fatherName) < 2 || textLength($fatherName) > 100 || !preg_match("/^[A-Za-z\s.'-]+$/", $fatherName)) {
+        $errors[] = 'Please enter a valid Father\'s Name.';
+    }
+    if ($motherName === '' || textLength($motherName) < 2 || textLength($motherName) > 100 || !preg_match("/^[A-Za-z\s.'-]+$/", $motherName)) {
+        $errors[] = 'Please enter a valid Mother\'s Name.';
     }
 
     // 2. Date of Birth
@@ -75,6 +98,23 @@ if ($isPost) {
     if (!in_array($gender, $allowedGenders, true)) {
         $errors[] = 'Please select a valid Gender.';
     }
+    if (!in_array($maritalStatus, ['Single', 'Married'], true)) {
+        $errors[] = 'Please select a valid Marital Status.';
+    }
+    if ($placeOfBirth === '' || textLength($placeOfBirth) < 2 || textLength($placeOfBirth) > 100) {
+        $errors[] = 'Please enter a valid Place of Birth.';
+    }
+
+    $allowedCountries = ['India', 'United States', 'United Kingdom', 'Canada', 'Australia', 'Other'];
+    $allowedStates = ['Andhra Pradesh', 'Delhi', 'Karnataka', 'Kerala', 'Maharashtra', 'Tamil Nadu', 'Telangana', 'Uttar Pradesh', 'West Bengal', 'Other'];
+    $allowedDistricts = ['Bengaluru Urban', 'Chennai', 'Hyderabad', 'Mumbai City', 'New Delhi', 'Pune', 'Other'];
+    $allowedQualifications = ['SSLC', 'PUC', 'Diploma', 'Graduate', 'Postgraduate', 'Other'];
+    $allowedBirthRegions = ['Metropolitan City', 'Urban Area', 'Town', 'Village', 'Outside India'];
+    if (!in_array($country, $allowedCountries, true)) $errors[] = 'Please select a valid Country.';
+    if (!in_array($state, $allowedStates, true)) $errors[] = 'Please select a valid State.';
+    if (!in_array($district, $allowedDistricts, true)) $errors[] = 'Please select a valid District.';
+    if (!in_array($qualification, $allowedQualifications, true)) $errors[] = 'Please select a valid Educational Qualification.';
+    if (!in_array($placeOfBirthRegion, $allowedBirthRegions, true)) $errors[] = 'Please select a valid Place of Birth Region.';
 
     // 4. Email
     if ($email === '' || textLength($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
@@ -93,17 +133,18 @@ if ($isPost) {
 
     // 6. Address
     if ($address === '' || textLength($address) < 5 || textLength($address) > 250) {
-        $errors[] = 'Residential Address must be between 5 and 250 characters.';
+        $errors[] = 'Present Residential Address must be between 5 and 250 characters.';
+    }
+    if ($permanentAddress === '' || textLength($permanentAddress) < 5 || textLength($permanentAddress) > 250) {
+        $errors[] = 'Permanent Residential Address must be between 5 and 250 characters.';
+    }
+    if (!preg_match('/^[0-9]{6}$/', $pinCode)) {
+        $errors[] = 'Residential PIN Code must contain exactly 6 digits.';
     }
 
     // 7. City
     if ($city === '' || textLength($city) < 2 || textLength($city) > 60) {
         $errors[] = 'Please enter a valid City name.';
-    }
-
-    // 8. State
-    if ($state === '' || textLength($state) < 2 || textLength($state) > 60) {
-        $errors[] = 'Please enter a valid State name.';
     }
 
     // 9. Application Type
@@ -115,21 +156,54 @@ if ($isPost) {
     if (!in_array($passportType, ['36 Pages', '60 Pages'], true)) {
         $errors[] = 'Please select a valid Passport Type (36 Pages or 60 Pages).';
     }
+    if (!in_array($passportServiceType, ['Normal', 'Tatkaal'], true)) {
+        $errors[] = 'Please select a valid Passport Service Type (Normal or Tatkaal).';
+    }
+    if (!in_array($employmentType, ['Government', 'Private', 'Self-employed', 'Student', 'Other'], true)) {
+        $errors[] = 'Please select a valid Employment Type.';
+    }
+    if ($reasonForApplying === '' || textLength($reasonForApplying) > 500) {
+        $errors[] = 'Please enter a valid Reason for Applying (maximum 500 characters).';
+    }
+    if ($declaration !== 'accepted') {
+        $errors[] = 'You must accept the declaration to submit the application.';
+    }
+
+    $allowedDocuments = ['Aadhaar Card', 'PAN Card', 'Voter ID', 'Driving Licence', 'Address Proof'];
+    $allowedServices = ['SMS Updates', 'Email Notifications'];
+    $documents = array_values(array_intersect($allowedDocuments, array_map('strval', $documents)));
+    $additionalServices = array_values(array_intersect($allowedServices, array_map('strval', $additionalServices)));
 
     if (empty($errors)) {
         $application = [
             'reference_no'     => sprintf('PSP-%s-%06d', date('Y'), random_int(100000, 999999)),
             'submitted_at'     => date('d M Y, h:i A'),
             'full_name'        => $fullName,
+            'father_name'      => $fatherName,
+            'mother_name'      => $motherName,
             'dob'              => $formattedDob,
             'gender'           => $gender,
+            'marital_status'   => $maritalStatus,
+            'place_of_birth'   => $placeOfBirth,
+            'country'          => $country,
+            'district'         => $district,
+            'qualification'    => $qualification,
+            'place_of_birth_region' => $placeOfBirthRegion,
             'email'            => $email,
             'mobile'           => $mobile,
             'address'          => $address,
+            'permanent_address'=> $permanentAddress,
+            'pin_code'         => $pinCode,
             'city'             => $city,
             'state'            => $state,
             'application_type' => $applicationType,
             'passport_type'    => $passportType,
+            'passport_service_type' => $passportServiceType,
+            'employment_type'  => $employmentType,
+            'reason_for_applying' => $reasonForApplying,
+            'documents'        => $documents,
+            'additional_services' => $additionalServices,
+            'declaration'      => $declaration,
         ];
     }
 }
@@ -237,14 +311,50 @@ if ($isPost) {
                                         <th>Gender</th>
                                         <td><?= e($application['gender']) ?></td>
                                     </tr>
+                                    <tr>
+                                        <th>Marital Status</th>
+                                        <td><?= e($application['marital_status']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Father's Name</th>
+                                        <td><?= e($application['father_name']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Mother's Name</th>
+                                        <td><?= e($application['mother_name']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Place of Birth</th>
+                                        <td><?= e($application['place_of_birth']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Place of Birth Region</th>
+                                        <td><?= e($application['place_of_birth_region']) ?></td>
+                                    </tr>
                                 </tbody>
                             </table>
                         </section>
 
                         <section class="summary-section">
-                            <h3>Contact &amp; Residential Address</h3>
+                            <h3>Location, Education &amp; Contact</h3>
                             <table class="summary-table">
                                 <tbody>
+                                    <tr>
+                                        <th>Country</th>
+                                        <td><?= e($application['country']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>State</th>
+                                        <td><?= e($application['state']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>District</th>
+                                        <td><?= e($application['district']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Educational Qualification</th>
+                                        <td><?= e($application['qualification']) ?></td>
+                                    </tr>
                                     <tr>
                                         <th>Email Address</th>
                                         <td><?= e($application['email']) ?></td>
@@ -258,12 +368,16 @@ if ($isPost) {
                                         <td><?= nl2br(e($application['address'])) ?></td>
                                     </tr>
                                     <tr>
+                                        <th>Permanent Address</th>
+                                        <td><?= nl2br(e($application['permanent_address'])) ?></td>
+                                    </tr>
+                                    <tr>
                                         <th>City</th>
                                         <td><?= e($application['city']) ?></td>
                                     </tr>
                                     <tr>
-                                        <th>State</th>
-                                        <td><?= e($application['state']) ?></td>
+                                        <th>Residential PIN Code</th>
+                                        <td><?= e($application['pin_code']) ?></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -280,6 +394,26 @@ if ($isPost) {
                                     <tr>
                                         <th>Passport Type</th>
                                         <td><?= e($application['passport_type']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Passport Service Type</th>
+                                        <td><?= e($application['passport_service_type']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Employment Type</th>
+                                        <td><?= e($application['employment_type']) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Reason for Applying</th>
+                                        <td><?= nl2br(e($application['reason_for_applying'])) ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Documents Submitted</th>
+                                        <td><?= !empty($application['documents']) ? e(implode(', ', $application['documents'])) : 'None selected' ?></td>
+                                    </tr>
+                                    <tr>
+                                        <th>Additional Services</th>
+                                        <td><?= !empty($application['additional_services']) ? e(implode(', ', $application['additional_services'])) : 'None selected' ?></td>
                                     </tr>
                                     <tr>
                                         <th>Submission Date &amp; Time</th>
